@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Network Topology Architectures — Student Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1a1a;
+    --muted: #5a5a5a;
+    --surface: #f7f6f2;
+    --border: rgba(0,0,0,0.1);
+    --white: #ffffff;
+    --blue-light: #E6F1FB;
+    --blue-mid: #378ADD;
+    --blue-dark: #185FA5;
+    --blue-deep: #0C447C;
+    --blue-deepest: #042C53;
+    --green-light: #E1F5EE;
+    --green-mid: #1D9E75;
+    --green-dark: #0F6E56;
+    --green-deep: #085041;
+    --green-deepest: #04342C;
+    --amber-light: #FAEEDA;
+    --amber-mid: #EF9F27;
+    --amber-dark: #854F0B;
+    --amber-deep: #633806;
+    --amber-deepest: #412402;
+    --pros-bg: #EAF3DE;
+    --pros-text: #3B6D11;
+    --cons-bg: #FCEBEB;
+    --cons-text: #A32D2D;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Source Sans 3', sans-serif;
+    color: var(--ink);
+    line-height: 1.75;
+    font-size: 16px;
+    background: #faf9f5;
+    min-height: 100vh;
+  }
+
+  /* PAGE HEADER */
+  .page-header {
+    background: var(--ink);
+    color: #fff;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 2px solid var(--blue-dark);
+  }
+  .page-header .logo {
+    font-family: 'Lora', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: -.01em;
+    color: #fff;
+  }
+  .page-header .logo span { color: var(--blue-mid); }
+  .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: #fff; }
+
+  /* HERO */
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    padding: 5rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(56,138,221,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: 10%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(29,158,117,0.1) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-inner { max-width: 820px; margin: 0 auto; position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: var(--blue-mid);
+    border: 1px solid rgba(56,138,221,0.4);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 1.25rem;
+    letter-spacing: -.02em;
+  }
+  .hero h1 em { font-style: normal; color: var(--blue-mid); }
+  .hero p {
+    font-size: 1.1rem;
+    color: rgba(255,255,255,0.65);
+    max-width: 580px;
+    margin-bottom: 2rem;
+    line-height: 1.65;
+  }
+  .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+  .hero-pill {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 6px 16px;
+    border-radius: 6px;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+  }
+  .hp-blue  { background: rgba(56,138,221,0.2); color: var(--blue-mid); border: 1px solid rgba(56,138,221,0.3); }
+  .hp-green { background: rgba(29,158,117,0.2); color: #5DCAA5;         border: 1px solid rgba(29,158,117,0.3); }
+  .hp-amber { background: rgba(239,159,39,0.2);  color: var(--amber-mid); border: 1px solid rgba(239,159,39,0.3); }
+
+  /* TABLE OF CONTENTS */
+  .toc-bar {
+    background: var(--white);
+    border-bottom: 0.5px solid var(--border);
+    padding: .85rem 2rem;
+  }
+  .toc-bar-inner {
+    max-width: 820px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .toc-bar span { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+  .toc-bar a {
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink);
+    transition: color .2s;
+  }
+  .toc-bar a:hover { color: var(--blue-dark); }
+
+  /* MAIN */
+  .main { max-width: 820px; margin: 0 auto; padding: 3rem 2rem 6rem; }
+
+  /* INTRO */
+  .intro-box {
+    background: var(--white);
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 3.5rem;
+    border-left: 4px solid var(--blue-dark);
+  }
+  .intro-box p { color: var(--muted); margin-bottom: .85rem; }
+  .intro-box p:last-child { margin-bottom: 0; }
+
+  /* SECTION */
+  .section { margin-bottom: 4rem; }
+  .section-anchor { display: block; margin-top: -80px; padding-top: 80px; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1.5px solid var(--border);
+  }
+  .section-num {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px;
+    flex-shrink: 0;
+  }
+  .num-blue  { background: var(--blue-light);  color: var(--blue-dark); }
+  .num-green { background: var(--green-light); color: var(--green-dark); }
+  .num-amber { background: var(--amber-light); color: var(--amber-dark); }
+  .num-gray  { background: #f0ede7; color: #555; font-size: 18px; }
+
+  .section-header h2 {
+    font-family: 'Lora', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    letter-spacing: -.015em;
+  }
+
+  p { margin-bottom: 1.1rem; color: var(--ink); }
+
+  h3 {
+    font-family: 'Lora', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 1.5rem 0 .6rem;
+    color: var(--ink);
+  }
+
+  /* ANALOGY BOX */
+  .analogy {
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+    margin: 1.4rem 0;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .analogy-icon { font-size: 24px; flex-shrink: 0; margin-top: 2px; }
+  .analogy h4 { font-weight: 700; font-size: 14px; margin-bottom: .35rem; }
+  .analogy p  { font-size: 14px; color: var(--muted); margin: 0; }
+  .analogy-blue  { background: var(--blue-light); }
+  .analogy-green { background: var(--green-light); }
+  .analogy-amber { background: var(--amber-light); }
+
+  /* DIAGRAM CARD */
+  .diagram-card {
+    border: 0.5px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    margin: 1.75rem 0;
+    background: var(--white);
+    box-shadow: 0 2px 16px rgba(0,0,0,0.05);
+  }
+  .diagram-title {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding: .8rem 1.1rem .6rem;
+    border-bottom: 0.5px solid var(--border);
+    background: var(--surface);
+  }
+  .diagram-card svg { display: block; width: 100%; }
+
+  /* LAYER PILL */
+  .layer-pill {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .07em;
+    padding: 3px 12px;
+    border-radius: 14px;
+    margin-bottom: .6rem;
+    text-transform: uppercase;
+  }
+  .pill-blue  { background: var(--blue-dark);  color: #fff; }
+  .pill-green { background: var(--green-dark); color: #fff; }
+  .pill-amber { background: var(--amber-dark); color: #fff; }
+
+  /* PROS CONS */
+  .pc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 1.4rem 0; }
+  @media (max-width: 520px) { .pc-grid { grid-template-columns: 1fr; } }
+  .pc-box { border-radius: 12px; padding: 1.1rem 1.25rem; }
+  .pc-pros { background: var(--pros-bg); }
+  .pc-cons { background: var(--cons-bg); }
+  .pc-box h4 { font-size: 13px; font-weight: 700; margin-bottom: .7rem; }
+  .pc-pros h4 { color: var(--pros-text); }
+  .pc-cons h4 { color: var(--cons-text); }
+  .pc-box ul { list-style: none; padding: 0; }
+  .pc-box li { font-size: 14px; padding: 4px 0 4px 1.2rem; position: relative; }
+  .pc-box li::before { position: absolute; left: 0; font-weight: 700; }
+  .pc-pros li::before { content: '+'; color: var(--pros-text); }
+  .pc-cons li::before { content: '−'; color: var(--cons-text); }
+
+  /* TAGS */
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 1.1rem 0; }
+  .tag {
+    font-size: 12px; font-weight: 600;
+    padding: 4px 14px; border-radius: 6px;
+  }
+  .tag-blue  { background: var(--blue-light);  color: var(--blue-dark); }
+  .tag-green { background: var(--green-light); color: var(--green-dark); }
+  .tag-amber { background: var(--amber-light); color: var(--amber-dark); }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 1.1rem 1.4rem;
+    margin: 1.4rem 0;
+    border-left: 3px solid var(--blue-dark);
+  }
+  .callout strong {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    color: var(--muted);
+    margin-bottom: .45rem;
+  }
+
+  /* DIVIDER */
+  .divider {
+    height: 1px;
+    background: var(--border);
+    margin: 3rem 0;
+  }
+
+  /* COMPARE TABLE */
+  .compare-wrap { overflow-x: auto; margin: 1.5rem 0; border-radius: 12px; border: 0.5px solid var(--border); }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    background: var(--white);
+  }
+  th {
+    font-weight: 700;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .09em;
+    padding: 12px 16px;
+    border-bottom: 1.5px solid var(--border);
+    text-align: left;
+    white-space: nowrap;
+    background: var(--surface);
+  }
+  th:nth-child(2) { color: var(--blue-dark); }
+  th:nth-child(3) { color: var(--green-dark); }
+  th:nth-child(4) { color: var(--amber-dark); }
+  td {
+    padding: 11px 16px;
+    border-bottom: 0.5px solid var(--border);
+    vertical-align: top;
+    line-height: 1.55;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:nth-child(even) td { background: #faf9f6; }
+  td:first-child { font-weight: 600; color: var(--ink); white-space: nowrap; }
+
+  /* MEMORY SECTION */
+  .memory-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin: 1.4rem 0; }
+
+  /* FOOTER */
+  .page-footer {
+    background: var(--ink);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 13px;
+  }
+  .page-footer strong { color: rgba(255,255,255,0.8); }
+
+  /* SCROLL FADE IN */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .section { animation: fadeUp .5s ease both; }
+  .section:nth-child(2) { animation-delay: .05s; }
+  .section:nth-child(3) { animation-delay: .1s; }
+  .section:nth-child(4) { animation-delay: .15s; }
+  .section:nth-child(5) { animation-delay: .2s; }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .page-header { padding: 1rem; }
+    .nav-links { display: none; }
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+    .main { padding: 2rem 1.25rem 4rem; }
+    .toc-bar { padding: .75rem 1.25rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="page-header">
+  <div class="logo">Net<span>Arch</span> Guide</div>
+  <nav>
+    <ul class="nav-links">
+      <li><a href="#two-tier">Two-Tier</a></li>
+      <li><a href="#three-tier">Three-Tier</a></li>
+      <li><a href="#spine-leaf">Spine-Leaf</a></li>
+      <li><a href="#compare">Compare</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-tag">CCNA Exam Topic 1.2 · Networking Fundamentals</div>
+    <h1>Network Topology <em>Architectures</em></h1>
+    <p>A plain-English student guide to Two-Tier, Three-Tier, and Spine-Leaf — with diagrams, analogies, and everything you need to truly understand these concepts.</p>
+    <div class="hero-pills">
+      <span class="hero-pill hp-blue">1.2.a Two-Tier</span>
+      <span class="hero-pill hp-green">1.2.b Three-Tier</span>
+      <span class="hero-pill hp-amber">1.2.c Spine-Leaf</span>
+    </div>
+  </div>
+</section>
+
+<!-- TOC BAR -->
+<div class="toc-bar">
+  <div class="toc-bar-inner">
+    <span>Jump to:</span>
+    <a href="#intro">Introduction</a>
+    <a href="#two-tier">Two-Tier</a>
+    <a href="#three-tier">Three-Tier</a>
+    <a href="#spine-leaf">Spine-Leaf</a>
+    <a href="#compare">Comparison</a>
+    <a href="#tips">Exam Tips</a>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+<main class="main">
+
+  <!-- INTRO -->
+  <span id="intro" class="section-anchor"></span>
+  <div class="intro-box">
+    <p>Before we look at each architecture, let's understand what a <strong>"network topology"</strong> means. Think of it as the <em>floor plan of a building</em> — it tells you how rooms (devices) are connected and how people (data) move between them. Just like a hospital is designed differently from a small office, networks are designed differently depending on how big they are and what they need to do.</p>
+    <p>There are three main architecture styles covered in this guide. Each one solves a different problem, for a different scale of network. By the end of this article, you'll be able to tell them apart instantly — and understand <em>why</em> each one exists.</p>
+  </div>
+
+  <!-- ===== TWO-TIER ===== -->
+  <span id="two-tier" class="section-anchor"></span>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-blue">1</div>
+      <h2>Two-Tier Architecture (Collapsed Core)</h2>
+    </div>
+
+    <div class="analogy analogy-blue">
+      <div class="analogy-icon">🏢</div>
+      <div>
+        <h4>Think of it like a small office building</h4>
+        <p>Imagine a 3-floor office. Everyone on each floor connects to a switch on that floor. All the floor switches then connect to one central switch in the basement that also connects to the internet. There's no "middle management" — just floor-level and top-level. That's exactly what Two-Tier is.</p>
+      </div>
+    </div>
+
+    <p>The Two-Tier architecture collapses the core and distribution layers into one. That's why it's also called <strong>"Collapsed Core."</strong> Instead of three layers, you only have two — a simple, cost-effective design for small-to-medium networks.</p>
+
+    <div class="diagram-card">
+      <div class="diagram-title">Two-Tier Architecture — Diagram</div>
+      <svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <ellipse cx="340" cy="32" rx="80" ry="22" fill="#E6F1FB" stroke="#185FA5" stroke-width="1"/>
+        <text x="340" y="36" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="13" font-weight="600" fill="#185FA5">Internet / WAN</text>
+        <rect x="160" y="80" width="320" height="54" rx="10" fill="#E6F1FB" stroke="#185FA5" stroke-width="1.2"/>
+        <text x="320" y="102" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="14" font-weight="700" fill="#0C447C">Core + Distribution Layer</text>
+        <text x="320" y="122" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" fill="#378ADD">(Collapsed — handled by the same switches)</text>
+        <line x1="340" y1="54" x2="340" y2="80" stroke="#185FA5" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <rect x="46" y="196" width="140" height="46" rx="8" fill="#B5D4F4" stroke="#185FA5" stroke-width="0.75"/>
+        <text x="116" y="215" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="13" font-weight="600" fill="#042C53">Access Switch A</text>
+        <text x="116" y="231" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#185FA5">Floor 1</text>
+        <rect x="270" y="196" width="140" height="46" rx="8" fill="#B5D4F4" stroke="#185FA5" stroke-width="0.75"/>
+        <text x="340" y="215" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="13" font-weight="600" fill="#042C53">Access Switch B</text>
+        <text x="340" y="231" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#185FA5">Floor 2</text>
+        <rect x="494" y="196" width="140" height="46" rx="8" fill="#B5D4F4" stroke="#185FA5" stroke-width="0.75"/>
+        <text x="564" y="215" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="13" font-weight="600" fill="#042C53">Access Switch C</text>
+        <text x="564" y="231" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#185FA5">Floor 3</text>
+        <line x1="230" y1="134" x2="136" y2="196" stroke="#378ADD" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="320" y1="134" x2="340" y2="196" stroke="#378ADD" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <line x1="410" y1="134" x2="534" y2="196" stroke="#378ADD" stroke-width="1.5" marker-end="url(#arr2)"/>
+        <rect x="52"  y="278" width="44" height="28" rx="5" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.75"/>
+        <text x="74"  y="296" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#185FA5">PC</text>
+        <rect x="110" y="278" width="44" height="28" rx="5" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.75"/>
+        <text x="132" y="296" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#185FA5">PC</text>
+        <line x1="74"  y1="242" x2="74"  y2="278" stroke="#378ADD" stroke-width="1"/>
+        <line x1="132" y1="242" x2="132" y2="278" stroke="#378ADD" stroke-width="1"/>
+        <rect x="276" y="278" width="44" height="28" rx="5" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.75"/>
+        <text x="298" y="296" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#185FA5">PC</text>
+        <rect x="334" y="278" width="44" height="28" rx="5" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.75"/>
+        <text x="356" y="296" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#185FA5">PC</text>
+        <line x1="298" y1="242" x2="298" y2="278" stroke="#378ADD" stroke-width="1"/>
+        <line x1="356" y1="242" x2="356" y2="278" stroke="#378ADD" stroke-width="1"/>
+        <rect x="500" y="278" width="44" height="28" rx="5" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.75"/>
+        <text x="522" y="296" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#185FA5">PC</text>
+        <rect x="558" y="278" width="44" height="28" rx="5" fill="#E6F1FB" stroke="#378ADD" stroke-width="0.75"/>
+        <text x="580" y="296" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#185FA5">PC</text>
+        <line x1="522" y1="242" x2="522" y2="278" stroke="#378ADD" stroke-width="1"/>
+        <line x1="580" y1="242" x2="580" y2="278" stroke="#378ADD" stroke-width="1"/>
+        <text x="18" y="112" font-family="'Source Sans 3',sans-serif" font-size="10" font-weight="700" fill="#185FA5" transform="rotate(-90,18,112)">LAYER 1</text>
+        <text x="18" y="226" font-family="'Source Sans 3',sans-serif" font-size="10" font-weight="700" fill="#185FA5" transform="rotate(-90,18,226)">LAYER 2</text>
+      </svg>
+    </div>
+
+    <h3>The Two Layers Explained</h3>
+
+    <p><span class="layer-pill pill-blue">Layer 1: Core + Distribution (Collapsed)</span><br>
+    This is the "brain" of the network. It handles routing between different parts of the network, connects to the internet, and makes high-speed decisions about where data goes. Because "core" and "distribution" are merged into the same devices here, you save money and simplify management. These are typically high-performance <strong>Layer 3 switches</strong> — switches that can also route like a router.</p>
+
+    <p><span class="layer-pill pill-blue">Layer 2: Access</span><br>
+    These are the switches that your computers, phones, printers, and other devices plug into directly. They are the "entry point" for all end-user devices into the network. Access switches are usually simpler and cheaper.</p>
+
+    <div class="pc-grid">
+      <div class="pc-box pc-pros">
+        <h4>✓ Advantages</h4>
+        <ul>
+          <li>Simple to set up and manage</li>
+          <li>Fewer devices = lower cost</li>
+          <li>Works well for small/medium networks</li>
+          <li>Easy to troubleshoot</li>
+        </ul>
+      </div>
+      <div class="pc-box pc-cons">
+        <h4>✗ Limitations</h4>
+        <ul>
+          <li>Doesn't scale well for very large networks</li>
+          <li>Core/Distribution switch can become a bottleneck</li>
+          <li>Less redundancy than Three-Tier</li>
+          <li>Not ideal for large campuses</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Real-world use case</strong>
+      Two-Tier is perfect for: a small business office, a school building, a hospital department, or a single campus building. Think "medium-sized network that doesn't need extreme complexity."
+    </div>
+
+    <div class="tags">
+      <span class="tag tag-blue">Small Business</span>
+      <span class="tag tag-blue">Single Campus Building</span>
+      <span class="tag tag-blue">School Network</span>
+      <span class="tag tag-blue">Branch Office</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== THREE-TIER ===== -->
+  <span id="three-tier" class="section-anchor"></span>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-green">2</div>
+      <h2>Three-Tier Architecture (Core–Distribution–Access)</h2>
+    </div>
+
+    <div class="analogy analogy-green">
+      <div class="analogy-icon">🏙️</div>
+      <div>
+        <h4>Think of it like a city's road system</h4>
+        <p>Streets in your neighborhood (Access) connect to main roads (Distribution), which connect to the highway (Core) that speeds traffic between cities. Each level serves a different purpose, and this structure keeps traffic organized at scale.</p>
+      </div>
+    </div>
+
+    <p>The Three-Tier model is the <strong>traditional enterprise network design</strong> used in large organizations. It solves the scaling problems of Two-Tier by splitting responsibilities into three separate layers. Each layer has a clear job and doesn't try to do everything.</p>
+
+    <div class="diagram-card">
+      <div class="diagram-title">Three-Tier Architecture — Diagram</div>
+      <svg viewBox="0 0 680 400" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arr3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <rect x="180" y="20" width="320" height="54" rx="10" fill="#E1F5EE" stroke="#0F6E56" stroke-width="1.2"/>
+        <text x="340" y="43" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="14" font-weight="700" fill="#085041">CORE LAYER</text>
+        <text x="340" y="61" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" fill="#1D9E75">High-speed backbone — routes traffic between buildings</text>
+        <rect x="76" y="114" width="210" height="54" rx="10" fill="#9FE1CB" stroke="#0F6E56" stroke-width="1"/>
+        <text x="181" y="137" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="13" font-weight="700" fill="#085041">Distribution A</text>
+        <text x="181" y="155" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#0F6E56">Building A aggregation</text>
+        <rect x="394" y="114" width="210" height="54" rx="10" fill="#9FE1CB" stroke="#0F6E56" stroke-width="1"/>
+        <text x="499" y="137" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="13" font-weight="700" fill="#085041">Distribution B</text>
+        <text x="499" y="155" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#0F6E56">Building B aggregation</text>
+        <line x1="260" y1="74" x2="200" y2="114" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <line x1="420" y1="74" x2="480" y2="114" stroke="#0F6E56" stroke-width="1.5" marker-end="url(#arr3)"/>
+        <line x1="286" y1="141" x2="394" y2="141" stroke="#1D9E75" stroke-width="1" stroke-dasharray="4 3"/>
+        <rect x="30"  y="218" width="114" height="46" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="87"  y="237" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" font-weight="600" fill="#04342C">Access A1</text>
+        <text x="87"  y="253" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">Floor 1</text>
+        <rect x="170" y="218" width="114" height="46" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="227" y="237" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" font-weight="600" fill="#04342C">Access A2</text>
+        <text x="227" y="253" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">Floor 2</text>
+        <rect x="396" y="218" width="114" height="46" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="453" y="237" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" font-weight="600" fill="#04342C">Access B1</text>
+        <text x="453" y="253" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">Floor 1</text>
+        <rect x="536" y="218" width="114" height="46" rx="8" fill="#5DCAA5" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="593" y="237" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" font-weight="600" fill="#04342C">Access B2</text>
+        <text x="593" y="253" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">Floor 2</text>
+        <line x1="140" y1="168" x2="87"  y2="218" stroke="#1D9E75" stroke-width="1.2" marker-end="url(#arr3)"/>
+        <line x1="200" y1="168" x2="227" y2="218" stroke="#1D9E75" stroke-width="1.2" marker-end="url(#arr3)"/>
+        <line x1="460" y1="168" x2="453" y2="218" stroke="#1D9E75" stroke-width="1.2" marker-end="url(#arr3)"/>
+        <line x1="540" y1="168" x2="593" y2="218" stroke="#1D9E75" stroke-width="1.2" marker-end="url(#arr3)"/>
+        <rect x="36"  y="298" width="40" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="56"  y="315" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">PC</text>
+        <rect x="82"  y="298" width="40" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="102" y="315" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">PC</text>
+        <line x1="56"  y1="264" x2="56"  y2="298" stroke="#1D9E75" stroke-width="1"/>
+        <line x1="102" y1="264" x2="102" y2="298" stroke="#1D9E75" stroke-width="1"/>
+        <rect x="178" y="298" width="40" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="198" y="315" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">PC</text>
+        <rect x="224" y="298" width="40" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="244" y="315" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">PC</text>
+        <line x1="198" y1="264" x2="198" y2="298" stroke="#1D9E75" stroke-width="1"/>
+        <line x1="244" y1="264" x2="244" y2="298" stroke="#1D9E75" stroke-width="1"/>
+        <rect x="402" y="298" width="40" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="422" y="315" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">PC</text>
+        <rect x="448" y="298" width="40" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="468" y="315" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">PC</text>
+        <line x1="422" y1="264" x2="422" y2="298" stroke="#1D9E75" stroke-width="1"/>
+        <line x1="468" y1="264" x2="468" y2="298" stroke="#1D9E75" stroke-width="1"/>
+        <rect x="542" y="298" width="40" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="562" y="315" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">PC</text>
+        <rect x="588" y="298" width="40" height="26" rx="4" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.75"/>
+        <text x="608" y="315" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#085041">PC</text>
+        <line x1="562" y1="264" x2="562" y2="298" stroke="#1D9E75" stroke-width="1"/>
+        <line x1="608" y1="264" x2="608" y2="298" stroke="#1D9E75" stroke-width="1"/>
+        <text x="340" y="378" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#1D9E75">End user devices (computers, phones, printers, IP cameras...)</text>
+        <line x1="56"  y1="324" x2="56"  y2="366" stroke="#1D9E75" stroke-width="0.5" stroke-dasharray="3 3"/>
+        <line x1="608" y1="324" x2="608" y2="366" stroke="#1D9E75" stroke-width="0.5" stroke-dasharray="3 3"/>
+        <line x1="56"  y1="366" x2="608" y2="366" stroke="#1D9E75" stroke-width="0.5"/>
+        <line x1="340" y1="366" x2="340" y2="373" stroke="#1D9E75" stroke-width="0.5"/>
+        <line x1="14" y1="100" x2="666" y2="100" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="6 4" opacity="0.25"/>
+        <line x1="14" y1="200" x2="666" y2="200" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="6 4" opacity="0.25"/>
+        <line x1="14" y1="284" x2="666" y2="284" stroke="#0F6E56" stroke-width="0.5" stroke-dasharray="6 4" opacity="0.25"/>
+        <text x="14" y="50"  font-family="'Source Sans 3',sans-serif" font-size="10" font-weight="700" fill="#0F6E56" writing-mode="tb">CORE</text>
+        <text x="14" y="152" font-family="'Source Sans 3',sans-serif" font-size="10" font-weight="700" fill="#0F6E56" writing-mode="tb">DISTRIB.</text>
+        <text x="14" y="252" font-family="'Source Sans 3',sans-serif" font-size="10" font-weight="700" fill="#0F6E56" writing-mode="tb">ACCESS</text>
+      </svg>
+    </div>
+
+    <h3>The Three Layers Explained</h3>
+
+    <p><span class="layer-pill pill-green">Layer 1: Core</span><br>
+    This is the <strong>highway of the network.</strong> Its only job is to move data as fast as possible between different parts of the network. It never filters traffic, never restricts — it just hauls data at maximum speed. Core switches are the most expensive and most powerful devices in the network.</p>
+
+    <p><span class="layer-pill pill-green">Layer 2: Distribution</span><br>
+    This is the <strong>middle management layer.</strong> Distribution switches aggregate (collect) traffic from multiple access switches and send it up to the core. This layer is also where policies are applied — for example, "this group of users can only access certain servers." Think of it as the "smart decision-making" layer.</p>
+
+    <p><span class="layer-pill pill-green">Layer 3: Access</span><br>
+    This is where <strong>your devices plug in.</strong> Access switches are the ones in closets on every floor. They connect PCs, phones, printers, and IP cameras. These switches are simpler and cheaper. They just forward traffic up to the distribution layer.</p>
+
+    <div class="pc-grid">
+      <div class="pc-box pc-pros">
+        <h4>✓ Advantages</h4>
+        <ul>
+          <li>Scales very well for large networks</li>
+          <li>Each layer has a clear, focused job</li>
+          <li>Easy to add more buildings or floors</li>
+          <li>Good redundancy options</li>
+          <li>Fine-grained policy control</li>
+        </ul>
+      </div>
+      <div class="pc-box pc-cons">
+        <h4>✗ Limitations</h4>
+        <ul>
+          <li>More expensive — more hardware needed</li>
+          <li>More complex to configure</li>
+          <li>Higher latency than Spine-Leaf</li>
+          <li>Less optimized for East-West traffic</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Real-world use case</strong>
+      Three-Tier is ideal for: a university campus with multiple buildings, a large corporate headquarters, a hospital complex, or any enterprise with hundreds of users spread across multiple locations.
+    </div>
+
+    <div class="tags">
+      <span class="tag tag-green">University Campus</span>
+      <span class="tag tag-green">Large Enterprise</span>
+      <span class="tag tag-green">Hospital Complex</span>
+      <span class="tag tag-green">Government Building</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ===== SPINE-LEAF ===== -->
+  <span id="spine-leaf" class="section-anchor"></span>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-amber">3</div>
+      <h2>Spine-Leaf Architecture</h2>
+    </div>
+
+    <div class="analogy analogy-amber">
+      <div class="analogy-icon">🌿</div>
+      <div>
+        <h4>Think of it like a hub airport system</h4>
+        <p>Every city (leaf) has a direct flight to every major hub (spine). No matter which two cities you travel between, you always go through exactly one hub — guaranteed. This gives you consistent, predictable travel times. That's exactly what Spine-Leaf does for data!</p>
+      </div>
+    </div>
+
+    <p>Spine-Leaf is a <strong>modern data center architecture</strong> built for today's cloud computing and virtualization environments. It was designed to solve a key problem: in traditional networks, most traffic flowed "North-South" (from users down to servers). But today, servers constantly talk to each other — this "East-West" traffic is inefficient in Three-Tier. Spine-Leaf was built to fix this.</p>
+
+    <div class="diagram-card">
+      <div class="diagram-title">Spine-Leaf Architecture — Diagram</div>
+      <svg viewBox="0 0 680 340" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <marker id="arrsl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </marker>
+        </defs>
+        <rect x="100" y="24" width="190" height="50" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.2"/>
+        <text x="195" y="45" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="13" font-weight="700" fill="#412402">Spine Switch 1</text>
+        <text x="195" y="62" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#854F0B">Core backbone</text>
+        <rect x="390" y="24" width="190" height="50" rx="10" fill="#FAEEDA" stroke="#854F0B" stroke-width="1.2"/>
+        <text x="485" y="45" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="13" font-weight="700" fill="#412402">Spine Switch 2</text>
+        <text x="485" y="62" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="11" fill="#854F0B">Core backbone</text>
+        <rect x="30"  y="168" width="124" height="48" rx="8" fill="#FAC775" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="92"  y="188" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" font-weight="600" fill="#412402">Leaf 1</text>
+        <text x="92"  y="205" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#633806">Web servers</text>
+        <rect x="196" y="168" width="124" height="48" rx="8" fill="#FAC775" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="258" y="188" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" font-weight="600" fill="#412402">Leaf 2</text>
+        <text x="258" y="205" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#633806">App servers</text>
+        <rect x="360" y="168" width="124" height="48" rx="8" fill="#FAC775" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="422" y="188" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" font-weight="600" fill="#412402">Leaf 3</text>
+        <text x="422" y="205" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#633806">Database servers</text>
+        <rect x="526" y="168" width="124" height="48" rx="8" fill="#FAC775" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="588" y="188" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" font-weight="600" fill="#412402">Leaf 4</text>
+        <text x="588" y="205" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="10" fill="#633806">Storage</text>
+        <line x1="92"  y1="168" x2="168" y2="74" stroke="#EF9F27" stroke-width="1.5" marker-end="url(#arrsl)"/>
+        <line x1="116" y1="168" x2="400" y2="74" stroke="#EF9F27" stroke-width="1.2" stroke-dasharray="5 2" opacity="0.55"/>
+        <line x1="230" y1="168" x2="190" y2="74" stroke="#EF9F27" stroke-width="1.5" marker-end="url(#arrsl)"/>
+        <line x1="260" y1="168" x2="420" y2="74" stroke="#EF9F27" stroke-width="1.2" stroke-dasharray="5 2" opacity="0.55"/>
+        <line x1="378" y1="168" x2="252" y2="74" stroke="#EF9F27" stroke-width="1.2" stroke-dasharray="5 2" opacity="0.55"/>
+        <line x1="416" y1="168" x2="464" y2="74" stroke="#EF9F27" stroke-width="1.5" marker-end="url(#arrsl)"/>
+        <line x1="540" y1="168" x2="280" y2="74" stroke="#EF9F27" stroke-width="1.2" stroke-dasharray="5 2" opacity="0.55"/>
+        <line x1="565" y1="168" x2="500" y2="74" stroke="#EF9F27" stroke-width="1.5" marker-end="url(#arrsl)"/>
+        <rect x="36"  y="256" width="38" height="24" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="55"  y="272" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#633806">SRV</text>
+        <rect x="82"  y="256" width="38" height="24" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="101" y="272" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#633806">SRV</text>
+        <line x1="55"  y1="216" x2="55"  y2="256" stroke="#EF9F27" stroke-width="1"/>
+        <line x1="101" y1="216" x2="101" y2="256" stroke="#EF9F27" stroke-width="1"/>
+        <rect x="202" y="256" width="38" height="24" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="221" y="272" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#633806">SRV</text>
+        <rect x="248" y="256" width="38" height="24" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="267" y="272" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#633806">SRV</text>
+        <line x1="221" y1="216" x2="221" y2="256" stroke="#EF9F27" stroke-width="1"/>
+        <line x1="267" y1="216" x2="267" y2="256" stroke="#EF9F27" stroke-width="1"/>
+        <rect x="366" y="256" width="38" height="24" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="385" y="272" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#633806">SRV</text>
+        <rect x="412" y="256" width="38" height="24" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="431" y="272" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#633806">SRV</text>
+        <line x1="385" y1="216" x2="385" y2="256" stroke="#EF9F27" stroke-width="1"/>
+        <line x1="431" y1="216" x2="431" y2="256" stroke="#EF9F27" stroke-width="1"/>
+        <rect x="532" y="256" width="38" height="24" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="551" y="272" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#633806">SRV</text>
+        <rect x="578" y="256" width="38" height="24" rx="4" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="597" y="272" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="9" fill="#633806">SRV</text>
+        <line x1="551" y1="216" x2="551" y2="256" stroke="#EF9F27" stroke-width="1"/>
+        <line x1="597" y1="216" x2="597" y2="256" stroke="#EF9F27" stroke-width="1"/>
+        <rect x="156" y="298" width="360" height="30" rx="6" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.75"/>
+        <text x="336" y="317" text-anchor="middle" font-family="'Source Sans 3',sans-serif" font-size="12" font-weight="600" fill="#412402">Key rule: Every Leaf connects to EVERY Spine switch</text>
+        <text x="14" y="52"  font-family="'Source Sans 3',sans-serif" font-size="10" font-weight="700" fill="#854F0B" writing-mode="tb">SPINE</text>
+        <text x="14" y="198" font-family="'Source Sans 3',sans-serif" font-size="10" font-weight="700" fill="#854F0B" writing-mode="tb">LEAF</text>
+      </svg>
+    </div>
+
+    <h3>The Two Layers Explained</h3>
+
+    <p><span class="layer-pill pill-amber">Spine Switches</span><br>
+    Spine switches are the <strong>high-speed backbone.</strong> They don't connect directly to servers. Their only job is to receive traffic from Leaf switches and forward it to the correct destination Leaf. There are typically 2–4 spine switches for redundancy. They never talk directly to each other.</p>
+
+    <p><span class="layer-pill pill-amber">Leaf Switches</span><br>
+    Leaf switches are <strong>where everything connects</strong> — servers, storage arrays, firewalls, load balancers. The key rule is: <em>every single Leaf switch connects to every single Spine switch.</em> This means that no matter which two leaf switches need to communicate, traffic always takes exactly <strong>one hop through a spine switch.</strong> Always predictable. Always equal latency.</p>
+
+    <div class="callout">
+      <strong>The "East-West" Traffic Problem — Why Spine-Leaf Was Invented</strong>
+      In old Three-Tier networks, traffic mostly went "North-South": a user's request came in from the internet (north), hit the servers (south), and the response went back. But in modern cloud data centers, servers constantly talk to each other — a web server talks to an app server, which talks to a database, which syncs to a storage node. This "East-West" traffic is very inefficient in Three-Tier because it has to travel up and down the hierarchy. Spine-Leaf flattens this: every server is exactly two hops away from every other server, always.
+    </div>
+
+    <div class="pc-grid">
+      <div class="pc-box pc-pros">
+        <h4>✓ Advantages</h4>
+        <ul>
+          <li>Predictable, low latency (always 2 hops)</li>
+          <li>Scales horizontally — just add more leafs</li>
+          <li>Excellent for East-West traffic</li>
+          <li>No single point of failure</li>
+          <li>Ideal for cloud / virtualized environments</li>
+        </ul>
+      </div>
+      <div class="pc-box pc-cons">
+        <h4>✗ Limitations</h4>
+        <ul>
+          <li>More cables needed (full mesh connections)</li>
+          <li>Spine switches must be very high-capacity</li>
+          <li>More complex protocols (VXLAN, BGP)</li>
+          <li>Overkill for small or campus networks</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="tags">
+      <span class="tag tag-amber">Data Centers</span>
+      <span class="tag tag-amber">Cloud Infrastructure</span>
+      <span class="tag tag-amber">AWS / Azure / GCP</span>
+      <span class="tag tag-amber">Virtualization Environments</span>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- COMPARISON TABLE -->
+  <span id="compare" class="section-anchor"></span>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-gray">⊞</div>
+      <h2>Side-by-Side Comparison</h2>
+    </div>
+
+    <div class="compare-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>Two-Tier</th>
+            <th>Three-Tier</th>
+            <th>Spine-Leaf</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Number of layers</td><td>2</td><td>3</td><td>2 (but very different)</td></tr>
+          <tr><td>Best suited for</td><td>Small / medium networks</td><td>Large campus networks</td><td>Modern data centers</td></tr>
+          <tr><td>Scalability</td><td>Limited</td><td>Good</td><td>Excellent</td></tr>
+          <tr><td>Traffic type optimized</td><td>North-South</td><td>North-South</td><td>East-West</td></tr>
+          <tr><td>Cost</td><td>Low</td><td>High</td><td>Medium–High</td></tr>
+          <tr><td>Complexity</td><td>Low</td><td>High</td><td>Medium</td></tr>
+          <tr><td>Latency</td><td>Low</td><td>Variable</td><td>Predictable &amp; consistent</td></tr>
+          <tr><td>Typical devices</td><td>L3 switches + access switches</td><td>Core + distrib + access switches</td><td>Spine + leaf switches</td></tr>
+          <tr><td>Redundancy</td><td>Moderate</td><td>Good</td><td>Excellent</td></tr>
+          <tr><td>Real-world examples</td><td>School, small office, branch</td><td>University, hospital, enterprise HQ</td><td>AWS, Azure, data centers</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- EXAM TIPS -->
+  <span id="tips" class="section-anchor"></span>
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num num-gray">💡</div>
+      <h2>Quick Memory Tips for Your Exam</h2>
+    </div>
+
+    <p>Here are three simple ways to remember the differences when you sit down for your exam:</p>
+
+    <div class="memory-grid">
+      <div class="analogy analogy-blue">
+        <div class="analogy-icon">🏢</div>
+        <div>
+          <h4>Two-Tier = "Keep it simple"</h4>
+          <p>Two layers, merged middle, small networks. Remember: <strong>"2 = small, collapsed, cheap."</strong> If the question mentions a small business or a single building — think Two-Tier.</p>
+        </div>
+      </div>
+      <div class="analogy analogy-green">
+        <div class="analogy-icon">🏙️</div>
+        <div>
+          <h4>Three-Tier = "Big campus, organized hierarchy"</h4>
+          <p>Core speeds, Distribution decides, Access connects. Remember: <strong>"Speed → Smart → Simple."</strong> If the question mentions a large enterprise with multiple buildings — Three-Tier.</p>
+        </div>
+      </div>
+      <div class="analogy analogy-amber">
+        <div class="analogy-icon">🌿</div>
+        <div>
+          <h4>Spine-Leaf = "Data center, always 2 hops"</h4>
+          <p>Every leaf connects to every spine. Traffic is always exactly 2 hops. Remember: <strong>"Flat, fast, equal."</strong> If the question mentions a data center, cloud, or East-West traffic — Spine-Leaf.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="page-footer">
+  <p>Network Topology Architectures · CCNA Exam Topic 1.2</p>
+  <p style="margin-top:.4rem;"><strong>Two-Tier · Three-Tier · Spine-Leaf</strong></p>
+</footer>
+
+</body>
+</html>
